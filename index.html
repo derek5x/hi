@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for my mahal · monthsary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fff9f0 0%, #ffe6e9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .glass-panel {
+            background: rgba(255, 245, 240, 0.8);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 48px;
+            box-shadow: 0 20px 40px rgba(233, 196, 106, 0.25),
+                        0 4px 12px rgba(231, 111, 81, 0.15),
+                        inset 0 1px 4px rgba(255,255,255,0.8);
+            width: 100%;
+            max-width: 700px;
+            padding: 32px 28px;
+            border: 1px solid #ffddd6;
+            transition: all 0.2s ease;
+        }
+        .login-screen, .app-screen {
+            transition: opacity 0.3s ease;
+        }
+        .hidden {
+            display: none !important;
+        }
+        h1, h2, h3 {
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: #5e2e3f;
+        }
+        h2 {
+            font-size: 2.1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .input-group {
+            margin: 28px 0 16px;
+        }
+        label {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #a15c6e;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+        input {
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 1.2rem;
+            background: #fff3ed;
+            border: 2px solid #fbc4b2;
+            border-radius: 60px;
+            outline: none;
+            color: #3a2832;
+            transition: 0.15s;
+        }
+        input:focus {
+            border-color: #e5989b;
+            box-shadow: 0 0 0 4px #ffe3e0;
+        }
+        .btn {
+            background: #ffb5a7;
+            border: none;
+            padding: 16px 36px;
+            border-radius: 40px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #4f2d3b;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #e08e7d, 0 8px 16px rgba(224, 142, 125, 0.3);
+            transition: 0.08s linear;
+            border: 1px solid #ffccc5;
+            letter-spacing: 0.7px;
+        }
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #e08e7d, 0 6px 12px rgba(224, 142, 125, 0.25);
+        }
+        .message-feedback {
+            min-height: 62px;
+            font-size: 1.35rem;
+            padding: 12px 0 4px;
+            color: #b3475c;
+            font-weight: 500;
+            font-style: italic;
+        }
+        .heart-deco {
+            font-size: 2rem;
+            line-height: 1;
+            filter: drop-shadow(0 2px 4px #fba6b1);
+        }
+        nav {
+            display: flex;
+            gap: 20px;
+            margin: 25px 0 20px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #fecac1;
+            padding-bottom: 18px;
+        }
+        nav button {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            font-weight: 450;
+            color: #7f4b5c;
+            padding: 6px 8px 2px;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: 0.15s;
+            border-bottom: 3px solid transparent;
+        }
+        nav button.active {
+            border-bottom-color: #f28482;
+            color: #ad6e7b;
+            font-weight: 600;
+            transform: scale(1.05);
+        }
+        .content-pane {
+            background: rgba(255, 255, 255, 0.55);
+            border-radius: 36px;
+            padding: 28px 24px;
+            margin: 24px 0 12px;
+            border: 1px solid #ffd3ca;
+            box-shadow: inset 0 0 0 1px #fff8f5;
+        }
+        .iloveyou-block {
+            text-align: center;
+            font-size: 3.8rem;
+            font-weight: 600;
+            color: #cc7b8b;
+            text-shadow: 2px 2px 0 #ffe1da;
+            letter-spacing: 2px;
+            word-break: break-word;
+        }
+        .btn-too {
+            background: #fcd5ce;
+            box-shadow: 0 4px 0 #d6a19b;
+            border: 1px solid #fbb7ab;
+            color: #5f3742;
+            font-size: 1.8rem;
+            padding: 12px 40px;
+            margin: 20px auto 10px;
+            display: inline-block;
+        }
+        .secret-message {
+            font-size: 1.4rem;
+            margin-top: 20px;
+            background: #fae1dd;
+            padding: 22px;
+            border-radius: 40px;
+            color: #a1525f;
+            border: 2px dashed #f4acb7;
+            line-height: 1.6;
+            max-height: 400px;
+            overflow-y: auto;
+            text-align: left;
+            white-space: pre-line;
+        }
+        .note-list {
+            list-style: none;
+        }
+        .note-list li {
+            font-size: 1.35rem;
+            padding: 14px 22px;
+            margin: 10px 0;
+            background: #fff3f0;
+            border-radius: 50px;
+            box-shadow: 0 1px 6px #fccac3;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid #ffc1ba;
+        }
+        .note-list li::before {
+            content: "💬";
+            font-size: 1.8rem;
+        }
+        .quiz-item {
+            background: #fffcf9;
+            border-radius: 40px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            border-left: 12px solid #f6a7a1;
+        }
+        .quiz-question {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #5d3141;
+            margin-bottom: 14px;
+        }
+        .quiz-option {
+            display: block;
+            margin: 8px 16px;
+            font-size: 1.25rem;
+        }
+        .quiz-option input {
+            width: auto;
+            margin-right: 14px;
+            transform: scale(1.3);
+            accent-color: #f28482;
+        }
+        .btn-quiz {
+            background: #ffd0cb;
+            box-shadow: 0 4px 0 #c78d88;
+            font-size: 1.3rem;
+            padding: 12px 30px;
+            margin-top: 20px;
+        }
+        .quiz-feedback {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            color: #c15b6c;
+        }
+        footer {
+            margin-top: 20px;
+            color: #b88b92;
+            text-align: center;
+        }
+        .incorrect-counter {
+            font-weight: 600;
+            color: #b34e5e;
+        }
+        /* hidden audio element — no controls, no button */
+        .bg-music {
+            display: none;
+        }
+    </style>
+</head>
+<center>
+<body>
+    <!-- AUDIO – plays automatically, no visible button, loops softly -->
+    <audio class="bg-music" id="bgMusic" loop autoplay>
+        <!-- using a reliable, silent-ish instrumental that fits the mood -->
+        <source src="sounds.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+<div class="glass-panel" id="appContainer">
+    <!-- LOGIN SCREEN (visible first) -->
+    <div id="loginScreen" class="login-screen">
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="heart-deco"></span>
+            <h2>------login------</h2>
+        </div>
+        <p style="color:#b37b85; margin-bottom: 10px;">when is our monthsarry?</p>
+        <div class="input-group">
+            <label>enter password</label>
+            <input type="text" id="passwordInput" placeholder="******" autocomplete="off">
+        </div>
+        <button class="btn" id="loginBtn">unlock ₊˚ʚ ᗢ₊˚✧</button>
+        <div id="loginMessage" class="message-feedback"></div>
+        <div style="margin-top: 16px; font-size: 1.2rem; color:#c38e8e;"></div>
+    </div>
+</center>
+    <!-- MAIN APP (hidden initially) -->
+    <div id="appScreen" class="app-screen hidden">
+        <header style="display: flex; align-items: center; gap: 12px;">
+            <span class="heart-deco"></span>
+            <h1 style="font-size: 2.2rem;">for my mahal</h1>
+        </header>
+        
+        <!-- navigation -->
+        <nav id="mainNav">
+            <button id="navHome" class="active">HOME</button>
+            <button id="navNotes">NOTES</button>
+            <button id="navQuiz">QUIZ</button>
+        </nav>
+
+        <!-- HOME pane -->
+        <div id="homePane" class="content-pane">
+            <div class="iloveyou-block">I LOVE YOU</div>
+            <div style="text-align: center;">
+                <button class="btn btn-too" id="loveTooBtn">iloveyoutoo </button>
+            </div>
+            <div id="loveMessage" class="secret-message hidden"></div>
+        </div>
+
+        <!-- NOTES pane (hidden) -->
+        <div id="notesPane" class="content-pane hidden">
+            <h3 style="font-size: 2rem; margin-bottom: 18px;">📝 notes you always say</h3>
+            <ul class="note-list" id="notesList"></ul>
+        </div>
+
+        <!-- QUIZ pane (hidden) -->
+        <div id="quizPane" class="content-pane hidden">
+            <h3 style="font-size: 2rem; margin-bottom: 8px;">🎲 5 questions about us</h3>
+            <div id="quizContainer"></div>
+            <button class="btn btn-quiz" id="submitQuiz">submit answers </button>
+            <div id="quizResult" class="quiz-feedback"></div>
+        </div>
+        <footer>always yours ⋆｡°✩</footer>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- password logic ----------
+        const CORRECT_PASS = "10/17/2025";     // october 17,2025 format
+        let attemptCount = 0;
+
+        const loginScreen = document.getElementById('loginScreen');
+        const appScreen = document.getElementById('appScreen');
+        const passwordInput = document.getElementById('passwordInput');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginMessage = document.getElementById('loginMessage');
+
+        // navigation elements
+        const navHome = document.getElementById('navHome');
+        const navNotes = document.getElementById('navNotes');
+        const navQuiz = document.getElementById('navQuiz');
+        const homePane = document.getElementById('homePane');
+        const notesPane = document.getElementById('notesPane');
+        const quizPane = document.getElementById('quizPane');
+
+        // home specific
+        const loveTooBtn = document.getElementById('loveTooBtn');
+        const loveMessage = document.getElementById('loveMessage');
+
+        // notes list will be populated
+        const notesList = document.getElementById('notesList');
+
+        // quiz
+        const quizContainer = document.getElementById('quizContainer');
+        const submitQuiz = document.getElementById('submitQuiz');
+        const quizResult = document.getElementById('quizResult');
+
+        // ---------- NOTES data (enumeration of things you always say) ----------
+        const notesArray = [
+            "imissyou asawa ko",
+            "ingat ka lagi, mahal",
+            "uminom ka ng tubig, bago matulog",
+            "Kantot ka sakin",
+            "Subo mo muna 'to",
+            "Nalabas ang paa ni QueenDura",
+            "Mahal na mahal kita",
+            "Pogi mo mahal",
+            "laging ganon, ang sarili 'wag nalang"
+        ];
+
+        // ---------- 5 questions about us ----------
+        const quizQuestions = [
+            {
+                question: "1. Saan tayo unang nagkita?",
+                options: ["Cafe", "Library", "Sa IG", "Beach"],
+                correct: 2   // index 2 -> "Sa IG"
+            },
+            {
+                question: "2. Ano ang ayaw mong ginagawa ko?",
+                options: ["tulog lagi", "laging natae", "nag titiris ng pimple", "nakanta"],
+                correct: 2   // "nag titiris ng pimple"
+            },
+            {
+                question: "3. Anong unang chat natin sa isat isa, at sino nag first chat?",
+                options: ["yow, Ako", "Hi, ako", "hello, ikaw", "wasup, ikaw"],
+                correct: 0   // "yow, Ako"
+            },
+            {
+                question: "4. Ano ang song natin?",
+                options: ["you'll be safe", "Die On This Hill", "dito ka lang", "Tadhana"],
+                correct: 1   // "Die On This Hill"
+            },
+            {
+                question: "5. Gaano mo ako kamahal?",
+                options: ["sobra", "hindi masukat", "walang hanggan", "all of the above"],
+                correct: 3   // "all of the above"
+            }
+        ];
+
+        // render notes
+        function renderNotes() {
+            let html = '';
+            notesArray.forEach(note => {
+                html += `<li>${note}</li>`;
+            });
+            notesList.innerHTML = html;
+        }
+
+        // render quiz (radio buttons)
+        function renderQuiz() {
+            let html = '';
+            quizQuestions.forEach((q, idx) => {
+                html += `<div class="quiz-item" id="q${idx}">`;
+                html += `<div class="quiz-question">${q.question}</div>`;
+                q.options.forEach((opt, optIdx) => {
+                    const name = `quiz_${idx}`;
+                    html += `<label class="quiz-option">`;
+                    html += `<input type="radio" name="${name}" value="${optIdx}"> ${opt}`;
+                    html += `</label>`;
+                });
+                html += `</div>`;
+            });
+            quizContainer.innerHTML = html;
+        }
+
+        // check quiz answers
+        function checkQuiz() {
+            let correctCount = 0;
+            for (let i = 0; i < quizQuestions.length; i++) {
+                const radios = document.getElementsByName(`quiz_${i}`);
+                let selectedVal = null;
+                for (let r of radios) {
+                    if (r.checked) {
+                        selectedVal = r.value;
+                        break;
+                    }
+                }
+                if (selectedVal !== null && parseInt(selectedVal) === quizQuestions[i].correct) {
+                    correctCount++;
+                }
+            }
+            let message = '';
+            if (correctCount === 5) {
+                message = '💯 perfect! you know us so well 💞';
+            } else if (correctCount >= 3) {
+                message = `✨ you got ${correctCount}/5 — not bad, mahal ko! ✨`;
+            } else {
+                message = `💔 ${correctCount}/5 — try again, my love?`;
+            }
+            quizResult.innerText = message;
+        }
+
+        // reset login attempt messages
+        function showLoginError(message) {
+            loginMessage.innerText = message;
+        }
+
+        // login handler
+        function handleLogin() {
+            const entered = passwordInput.value.trim();
+            attemptCount++;   // first attempt = 1
+
+            if (entered === CORRECT_PASS) {
+                // success: show app, reset attempts
+                loginScreen.classList.add('hidden');
+                appScreen.classList.remove('hidden');
+                attemptCount = 0;  
+                loginMessage.innerText = ''; 
+                passwordInput.value = ''; 
+            } else {
+                if (attemptCount === 1) {
+                    showLoginError("opps your wrong mahal 😓");
+                } else if (attemptCount === 2) {
+                    showLoginError("ha! wrong again mahal 🙄");
+                } else if (attemptCount === 3) {
+                    showLoginError("i hate you mahal. 😤💔");
+                } else {
+                    showLoginError("i hate you mahal. (stop trying 🥺)");
+                }
+            }
+        }
+
+        // navigation
+        function setActivePane(active) {
+            homePane.classList.add('hidden');
+            notesPane.classList.add('hidden');
+            quizPane.classList.add('hidden');
+            navHome.classList.remove('active');
+            navNotes.classList.remove('active');
+            navQuiz.classList.remove('active');
+
+            if (active === 'home') {
+                homePane.classList.remove('hidden');
+                navHome.classList.add('active');
+            } else if (active === 'notes') {
+                notesPane.classList.remove('hidden');
+                navNotes.classList.add('active');
+            } else if (active === 'quiz') {
+                quizPane.classList.remove('hidden');
+                navQuiz.classList.add('active');
+            }
+        }
+
+        // Event listeners
+        loginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            handleLogin();
+        });
+
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleLogin();
+            }
+        });
+
+        navHome.addEventListener('click', () => setActivePane('home'));
+        navNotes.addEventListener('click', () => setActivePane('notes'));
+        navQuiz.addEventListener('click', () => setActivePane('quiz'));
+
+        // home button "iloveyoutoo"
+        loveTooBtn.addEventListener('click', () => {
+            loveMessage.classList.remove('hidden');
+            loveMessage.innerText = `Hi mahal, happy 4 months sa atin. 🤍
+Grabe, ang bilis ng panahon, pero hanggang ngayon ikaw at ako pa rin at patuloy na  pinipili at mamahalin ko ang isat-isa. Sorry kung hindi tayo naging okay kanina. Pasensya na kung nasagot kita at kung may mga nasabi akong nakasakit sa'yo. Hindi ko sinasadya, nadadala lang talaga ako minsan ng emosyon ko.
+
+Alam mo ba, sobra-sobra kitang mahal. Hindi lang basta mahal—mahal na mahal na mahal kita, higit pa sa kaya kong ipaliwanag. Ikaw ang pahinga ko, ikaw ang lakas ko, ikaw ang dahilan kung bakit gusto kong maging mas mabuting tao araw-araw. Kapag kasama kita, pakiramdam ko kumpleto ako. Kapag malungkot ako, ikaw ang unang hinahanap ng puso ko.
+
+Kung dumating man ulit yung mga araw na magkakaroon tayo ng problema, gusto kong malaman mo na hindi kita iiwan ulit. alam ko maraming againts satin, pero tatagan ko para satin mahal, kahit mahirap, kahit mapagod, kahit masaktan. Kasi ikaw ang mahal ko. Ikaw ang gusto kong makasama sa lahat ng hirap at saya ng buhay.
+
+Sorry sa mga pagkukulang ko. Sorry sa ugali ko minsan na mahirap intindihin. Sorry sa mga away, sa tampuhan, at sa mga pagkakataong napaiyak kita. Hindi kita sinasaktan dahil hindi kita mahal, nasasaktan kita kasi hindi pa ako perpekto. Pero araw-araw, sinusubukan kong magbago at maging mas mabuti para sa'yo.
+
+Ayokong magmahal ng iba. Ikaw lang ang gusto ko. Ikaw lang ang nakikita ko sa future ko. Sana ikaw na ang forever ko, mahal. Sana ikaw na ang makasama ko hanggang pagtanda, hanggang sa lahat ng pangarap natin matupad.
+
+Sana huwag kang magsawang intindihin ako. Sana huwag kang mapagod mahalin ako. Pangako, hindi ko sasayangin ang pagmamahal mo. Aalagaan ko ang kung anong meron tayo, at mamahalin kita nang buong-buo. hindi man perfect pero totooo 
+
+Maraming salamat sa pagmamahal mo, sa pasensya mo, at sa pananatili mo sa tabi ko kahit hindi ako perpekto. Sobrang swerte ko sa'yo, at hindi ko 'yon ipagpapalit kahit kanino.
+
+I love you so much, mahal.
+Mahal na mahal kita, ngayon, bukas, at habang-buhay. 🤍`;
+        });
+
+        // submit quiz
+        submitQuiz.addEventListener('click', checkQuiz);
+
+        // Pre-initialise notes and quiz
+        renderNotes();
+        renderQuiz();
+
+        // Ensure music tries to play (autoplay may be blocked by some browsers,
+        // but we have the audio element with autoplay. To increase chance, we
+        // also call play() programmatically after any user interaction.
+        // However spec says no button, so we rely on autoplay + browser policy.
+        // For browsers that block autoplay, a silent interaction can trigger it.
+        // We attach a one-time listener to any click on login or main app buttons.
+        function enableMusicOnce() {
+            const music = document.getElementById('bgMusic');
+            if (music) {
+                music.play().catch(e => {}); // try to play; ignore errors
+            }
+        }
+
+        // Try playing after login success (user interaction)
+        loginBtn.addEventListener('click', function onceOnLogin() {
+            setTimeout(enableMusicOnce, 100);
+        }, { once: true });
+
+        // Also if someone clicks anywhere on app after unlock (loveTooBtn, nav etc)
+        document.body.addEventListener('click', function bodyClick() {
+            enableMusicOnce();
+        }, { once: true });
+
+        // also try on password enter
+        passwordInput.addEventListener('keypress', function() {
+            // but we need user interaction, but fine
+        });
+
+        // initial attempt: but autoplay might work if policy allows
+        window.addEventListener('load', () => {
+            const music = document.getElementById('bgMusic');
+            music.play().catch(e => {}); // if allowed, fine; if not, waits for click
+        });
+
+    })();
+</script>
+</body>
+</html>
